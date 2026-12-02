@@ -74,7 +74,7 @@ function main() {
     if (!existsSync(path)) return { ...c, total: -1, bytes: Infinity, ok: false };
     const buf = readFileSync(path);
     return { ...c, total: weighted(c.scores), bytes: buf.length, ok: gateOk(buf) };
-  }).sort((a, b) => b.total - a.total || a.bytes - b.bytes);
+  }).sort((a, b) => b.total - a.total || b.scores[0] - a.scores[0] || a.bytes - b.bytes);
 
   // Pass 2: winner must pass the gate; otherwise fall back down the ranking.
   // Shrink-to-fit: never fail — emit the best available file and exit 0.
